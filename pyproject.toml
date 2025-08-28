@@ -1,0 +1,185 @@
+[tool.poetry]
+name = "ragstack"
+version = "0.1.0"
+description = "Production-ready Retrieval Augmented Generation (RAG) pipeline"
+authors = ["RAGstack Team"]
+license = "MIT"
+readme = "README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+# Core web framework
+fastapi = "^0.104.1"
+uvicorn = {extras = ["standard"], version = "^0.24.0"}
+# Configuration and settings
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+# Document processing
+pypdf = "^3.17.0"
+python-docx = "^1.1.0"
+beautifulsoup4 = "^4.12.0"
+html2text = "^2020.1.16"
+# NLP and embeddings
+sentence-transformers = "^2.2.2"
+spacy = "^3.7.0"
+transformers = "^4.36.0"
+torch = "^2.1.0"
+# Vector databases
+opensearch-py = "^2.4.0"
+psycopg2-binary = "^2.9.9"
+pgvector = "^0.2.4"
+qdrant-client = "^1.7.0"
+pinecone-client = "^2.2.4"
+chromadb = "^0.4.18"
+# Caching and storage
+redis = "^5.0.0"
+# HTTP clients
+httpx = "^0.25.0"
+aiofiles = "^23.2.0"
+# Language model providers
+openai = "^1.6.0"
+anthropic = "^0.7.8"
+# Observability
+langfuse = "^2.6.0"
+# Security
+presidio-analyzer = "^2.2.33"
+presidio-anonymizer = "^2.2.33"
+# Evaluation
+ragas = "^0.1.0"
+# Utilities
+jinja2 = "^3.1.0"
+pyyaml = "^6.0.0"
+python-multipart = "^0.0.6"
+sse-starlette = "^1.8.0"
+
+[tool.poetry.group.dev.dependencies]
+# Testing
+pytest = "^7.4.0"
+pytest-asyncio = "^0.21.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.12.0"
+# Code quality
+black = "^23.12.0"
+ruff = "^0.1.8"
+isort = "^5.13.0"
+mypy = "^1.8.0"
+pre-commit = "^3.6.0"
+# Development tools
+ipython = "^8.18.0"
+jupyter = "^1.0.0"
+# Documentation
+mkdocs = "^1.5.0"
+mkdocs-material = "^9.5.0"
+
+[tool.poetry.group.ui.dependencies]
+streamlit = "^1.29.0"
+
+[tool.poetry.group.opensearch]
+opensearch-py = "^2.4.0"
+
+[tool.poetry.group.postgres]
+psycopg2-binary = "^2.9.9"
+pgvector = "^0.2.4"
+
+[tool.poetry.group.qdrant]
+qdrant-client = "^1.7.0"
+
+[tool.poetry.group.pinecone]
+pinecone-client = "^2.2.4"
+
+[tool.poetry.group.chroma]
+chromadb = "^0.4.18"
+
+[tool.poetry.group.cohere]
+cohere = "^4.37.0"
+
+[tool.poetry.group.voyage]
+voyageai = "^0.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+line_length = 88
+
+[tool.ruff]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = []
+fix = true
+line-length = 88
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+disallow_any_generics = true
+disallow_incomplete_defs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["*/tests/*", "*/test_*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+]

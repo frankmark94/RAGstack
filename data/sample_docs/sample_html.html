@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Embedding Models Guide">
+    <meta name="author" content="RAGStack Team">
+    <title>Embedding Models: A Comprehensive Guide</title>
+</head>
+<body>
+    <header>
+        <h1>Embedding Models: A Comprehensive Guide</h1>
+        <nav>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#types">Types</a></li>
+                <li><a href="#comparison">Comparison</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="overview">
+            <h2>What are Embedding Models?</h2>
+            <p>
+                Embedding models are neural networks that transform discrete objects (like words, sentences, or documents) 
+                into dense vector representations in a continuous vector space. These vectors capture semantic relationships 
+                and enable mathematical operations on text.
+            </p>
+            
+            <p>
+                The key insight is that similar concepts should have similar vector representations. This allows us to 
+                measure semantic similarity using distance metrics like cosine similarity or Euclidean distance.
+            </p>
+        </section>
+
+        <section id="types">
+            <h2>Types of Embedding Models</h2>
+            
+            <h3>Word-Level Embeddings</h3>
+            <ul>
+                <li><strong>Word2Vec:</strong> Skip-gram and CBOW models that learn word representations</li>
+                <li><strong>GloVe:</strong> Global Vectors for Word Representation using matrix factorization</li>
+                <li><strong>FastText:</strong> Extension of Word2Vec that handles out-of-vocabulary words</li>
+            </ul>
+
+            <h3>Sentence-Level Embeddings</h3>
+            <ul>
+                <li><strong>Universal Sentence Encoder:</strong> Google's model for sentence embeddings</li>
+                <li><strong>SentenceBERT:</strong> BERT fine-tuned for sentence similarity tasks</li>
+                <li><strong>MiniLM:</strong> Lightweight distilled models for fast inference</li>
+            </ul>
+
+            <h3>Document-Level Embeddings</h3>
+            <ul>
+                <li><strong>Doc2Vec:</strong> Extension of Word2Vec for documents</li>
+                <li><strong>BERT-based:</strong> Using [CLS] token or mean pooling</li>
+                <li><strong>Longformer:</strong> Designed for long documents with sparse attention</li>
+            </ul>
+        </section>
+
+        <section id="comparison">
+            <h2>Model Comparison</h2>
+            
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Type</th>
+                        <th>Dimensions</th>
+                        <th>Speed</th>
+                        <th>Quality</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>all-MiniLM-L6-v2</td>
+                        <td>Sentence</td>
+                        <td>384</td>
+                        <td>Fast</td>
+                        <td>Good</td>
+                    </tr>
+                    <tr>
+                        <td>all-mpnet-base-v2</td>
+                        <td>Sentence</td>
+                        <td>768</td>
+                        <td>Medium</td>
+                        <td>Excellent</td>
+                    </tr>
+                    <tr>
+                        <td>text-embedding-ada-002</td>
+                        <td>Sentence</td>
+                        <td>1536</td>
+                        <td>API Call</td>
+                        <td>Excellent</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Choosing the Right Model</h3>
+            <p>Consider these factors when selecting an embedding model:</p>
+            <ol>
+                <li><strong>Task Requirements:</strong> What type of similarity do you need?</li>
+                <li><strong>Performance Constraints:</strong> Latency vs. quality trade-offs</li>
+                <li><strong>Domain Specificity:</strong> General vs. specialized models</li>
+                <li><strong>Language Support:</strong> Multilingual capabilities if needed</li>
+                <li><strong>Deployment Environment:</strong> Local vs. API-based models</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 RAGStack. All rights reserved.</p>
+        <p>For more information, visit our documentation.</p>
+    </footer>
+</body>
+</html>
